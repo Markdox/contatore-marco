@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contatore Minimal Mobile</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --accent: #4f46e5;
+            --accent-active: #3730a3;
+            --danger-active: #ef4444;
+            --border-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            /* Blocca lo zoom del testo e la selezione involontaria mentre si preme velocemente */
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Evita strani rimbalzi o scroll su iOS */
+            overflow: hidden; 
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 32px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .counter-display {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: filter 0.25s ease, opacity 0.25s ease;
+        }
+
+        .counter-display.hidden {
+            filter: blur(14px);
+            opacity: 0.2;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        button {
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 18px 20px; /* Più grande per essere facilmente premuto con il pollice */
+            border: none;
+            border-radius: var(--border-radius);
+            outline: none;
+            /* Rimuove il flash grigio di default su Android/Safari al tocco */
+            -webkit-tap-highlight-color: transparent; 
+            transition: background-color 0.1s ease, transform 0.05s ease;
+        }
+
+        /* Gestione stati per Touch Screen (Mobile) e Mouse (Desktop) */
+        .btn-calc {
+            background-color: #f1f3f5;
+            color: var(--text-main);
+            font-size: 1.8rem;
+        }
+        @media (hover: hover) {
+            .btn-calc:hover { background-color: #e9ecef; }
+        }
+        .btn-calc:active {
+            background-color: #e2e8f0;
+            transform: scale(0.95); /* Leggero feedback di pressione */
+        }
+
+        .btn-action {
+            grid-column: span 2;
+            background-color: var(--accent);
+            color: white;
+            font-size: 1.05rem;
+        }
+        @media (hover: hover) {
+            .btn-action:hover { background-color: #4338ca; }
+        }
+        .btn-action:active {
+            background-color: var(--accent-active);
+            transform: scale(0.98);
+        }
+
+        .btn-reset {
+            grid-column: span 2;
+            background-color: transparent;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 12px;
+            margin-top: 8px;
+        }
+        .btn-reset:active {
+            color: var(--danger-active);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>CONTATORE MARCO</h1>
+        
+        <div id="counter" class="counter-display hidden">0</div>
+
+        <div class="button-group">
+            <!-- Usiamo il segno meno standard per una resa grafica pulita -->
+            <button class="btn-calc" onclick="decrement()">−</button>
+            <button class="btn-calc" onclick="increment()">+</button>
+            
+            <button id="toggle-btn" class="btn-action" onclick="toggleVisibility()">Visualizza Contatore</button>
+            <button class="btn-reset" onclick="resetCounter()">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        let isVisible = false;
+
+        const counterElement = document.getElementById('counter');
+        const toggleBtn = document.getElementById('toggle-btn');
+
+        function updateDisplay() {
+            counterElement.textContent = count;
+        }
+
+        function increment() {
+            count++;
+            updateDisplay();
+        }
+
+        function decrement() {
+            count--;
+            updateDisplay();
+        }
+
+        function toggleVisibility() {
+            isVisible = !isVisible;
+            if (isVisible) {
+                counterElement.classList.remove('hidden');
+                toggleBtn.textContent = 'Nascondi Contatore';
+            } else {
+                counterElement.classList.add('hidden');
+                toggleBtn.textContent = 'Visualizza Contatore';
+            }
+        }
+
+        function resetCounter() {
+            count = 0;
+            updateDisplay();
+            isVisible = false;
+            counterElement.classList.add('hidden');
+            toggleBtn.textContent = 'Visualizza Contatore';
+        }
+    </script>
+
+</body>
+</html>
